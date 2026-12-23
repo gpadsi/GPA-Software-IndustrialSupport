@@ -1,0 +1,42 @@
+name: soporte_front
+description: "Soporte Técnico de Grupo GPA: tickets de servicio."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  dio: ^5.11.1
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - lib/core/design_system/company-logo.png
+  fonts:
+    - family: Manrope
+      fonts:
+        - asset: lib/core/design_system/fonts/Manrope.ttf
+    - family: IBM Plex Sans
+      fonts:
+        - asset: lib/core/design_system/fonts/IBMPlexSans-Light.ttf
+          weight: 300
+        - asset: lib/core/design_system/fonts/IBMPlexSans-Regular.ttf
+          weight: 400
+        - asset: lib/core/design_system/fonts/IBMPlexSans-Medium.ttf
+          weight: 500
+        - asset: lib/core/design_system/fonts/IBMPlexSans-SemiBold.ttf
+          weight: 600
+    - family: IBM Plex Mono
+      fonts:
+        - asset: lib/core/design_system/fonts/IBMPlexMono-Regular.ttf
+          weight: 400
+        - asset: lib/core/design_system/fonts/IBMPlexMono-Medium.ttf
+          weight: 500

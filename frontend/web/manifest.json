@@ -1,0 +1,35 @@
+{
+  "name": "Soporte Técnico",
+  "short_name": "Soporte",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#F2F0EC",
+  "theme_color": "#9A2522",
+  "description": "Tickets de servicio de Grupo GPA.",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "icons/Icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/Icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icons/Icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
