@@ -48,6 +48,14 @@ DATABASES = {
         "PORT": os.environ.get("POSTGRES_PORT", "5432"),
     }
 }
+# Lectura de usuarios de Capital Humano, con el rol sync_reader (solo ve la vista soporte_usuarios_v)
+CCHH_DB = {
+    "host": os.environ.get("CCHH_DB_HOST", "capital-humano-db"),
+    "dbname": os.environ.get("CCHH_DB_NAME", ""),
+    "user": "sync_reader",
+    "password": os.environ.get("CCHH_DB_PASSWORD", ""),
+}
+SYNC_MINUTOS = float(os.environ.get("SYNC_MINUTOS", "5"))
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 LANGUAGE_CODE = "es-mx"
