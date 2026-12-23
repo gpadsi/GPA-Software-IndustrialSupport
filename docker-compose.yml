@@ -1,0 +1,36 @@
+# Entorno local. Los servicios llevan el prefijo soporte- a propósito: comparten red con Capital Humano
+# (que ya tiene "db" y "web") y un nombre repetido lo conectaría a la base equivocada.
+name: gpa-soporte
+
+services:
+  soporte-db:
+    image: postgres:16-alpine
+    env_file: .env
+    volumes:
+      - datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  soporte-api:
+    build: backend
+    user: "1000:1000" # los archivos que crea en backend/ quedan a nombre del usuario, no de root
+    command: sh -c "python manage.py migrate --no-input && python manage.py runserver 0.0.0.0:8001"
+    env_file: .env
+    volumes:
+      - ./backend:/app
+    ports:
+      - "127.0.0.1:8001:8001"
+    depends_on:
+      soporte-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://localhost:8001/api/soporte/salud/')"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+volumes:
+  datos:
