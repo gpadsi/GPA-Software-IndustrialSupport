@@ -23,6 +23,8 @@ services:
       - ./backend:/app
     ports:
       - "127.0.0.1:8001:8001"
+    extra_hosts:
+      - "host.docker.internal:host-gateway" # la API de Capital Humano, por su puerto publicado
     depends_on:
       soporte-db:
         condition: service_healthy

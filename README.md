@@ -22,7 +22,10 @@ La primera vez crea `.env` con claves propias.
 
 ## Usuarios
 
-Vienen de Capital Humano. El contenedor `soporte-jobs` los actualiza cada `SYNC_MINUTOS`; para hacerlo a mano:
+Se entra con el usuario y la contraseña de Capital Humano, que debe estar levantado (API en `CCHH_API_URL`). El navegador
+inicia y renueva la sesión allá; la API de Soporte comprueba cada token con `GET /users/me/` y decide el acceso con su copia.
+
+La copia viene de Capital Humano. El contenedor `soporte-jobs` los actualiza cada `SYNC_MINUTOS`; para hacerlo a mano:
 
 ```sh
 docker compose exec soporte-jobs python manage.py sincronizar_usuarios

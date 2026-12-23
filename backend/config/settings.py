@@ -55,6 +55,9 @@ CCHH_DB = {
     "user": "sync_reader",
     "password": os.environ.get("CCHH_DB_PASSWORD", ""),
 }
+# API de Capital Humano por su URL pública; en local hay que indicar el host que ella acepta
+CCHH_API_URL = os.environ.get("CCHH_API_URL", "")
+CCHH_API_HEADERS = {"Host": h} if (h := os.environ.get("CCHH_API_HOST")) else {}
 SYNC_MINUTOS = float(os.environ.get("SYNC_MINUTOS", "5"))
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
@@ -66,8 +69,7 @@ USE_TZ = True
 MEDIA_ROOT = BASE_DIR / "media"
 
 REST_FRAMEWORK = {
-    # El login llega con ST-1; mientras tanto todo queda cerrado salvo lo que se abra a propósito.
-    "DEFAULT_AUTHENTICATION_CLASSES": [],
+    "DEFAULT_AUTHENTICATION_CLASSES": ["apps.accounts.autenticacion.SesionCapitalHumano"],
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "UNAUTHENTICATED_USER": None,
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],

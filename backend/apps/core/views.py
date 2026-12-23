@@ -8,6 +8,7 @@ from rest_framework.views import APIView
 class SaludView(APIView):
     """Responde solo si la API alcanza su base de datos."""
 
+    authentication_classes = []
     permission_classes = [AllowAny]
 
     @extend_schema(responses={200: {"type": "object", "properties": {"estado": {"type": "string"}}}})
