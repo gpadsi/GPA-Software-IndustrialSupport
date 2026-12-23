@@ -1,0 +1,24 @@
+# Interno: vive solo en el equipo de desarrollo
+/devlog.csv
+/documentacion/
+
+# Secretos y datos
+.env
+/backend/media/
+/backend/staticfiles/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Flutter
+/frontend/build/
+/frontend/.dart_tool/
+/frontend/.flutter-plugins-dependencies
+
+# Editores y sistema
+.vscode/
+.idea/
+.DS_Store
+.~lock.*
