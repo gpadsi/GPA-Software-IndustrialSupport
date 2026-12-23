@@ -32,5 +32,22 @@ services:
       timeout: 5s
       retries: 12
 
+  soporte-jobs:
+    build: backend
+    user: "1000:1000"
+    command: python -u manage.py trabajos
+    env_file: .env
+    volumes:
+      - ./backend:/app
+    networks: [default, cchh] # el único que alcanza la base de Capital Humano
+    depends_on:
+      soporte-api:
+        condition: service_healthy
+
+networks:
+  cchh:
+    name: gpa-software-cchh-backend_default
+    external: true
+
 volumes:
   datos:

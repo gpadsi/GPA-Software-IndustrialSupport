@@ -20,6 +20,16 @@ docker compose stop    # detener; nunca `down -v`, que borra la base de datos
 
 La primera vez crea `.env` con claves propias.
 
+## Usuarios
+
+Vienen de Capital Humano. El contenedor `soporte-jobs` los actualiza cada `SYNC_MINUTOS`; para hacerlo a mano:
+
+```sh
+docker compose exec soporte-jobs python manage.py sincronizar_usuarios
+```
+
+Requiere haber levantado Capital Humano al menos una vez (se usa su red de Docker) y los datos `CCHH_DB_*` en `.env`.
+
 ## Pruebas
 
 ```sh
