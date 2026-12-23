@@ -8,6 +8,26 @@ Los empleados entran con su cuenta de Capital Humano; Soporte no guarda sus cont
 - `backend/`: Django + DRF + PostgreSQL (API en el puerto 8001).
 - `frontend/`: Flutter web (puerto 5174).
 
+## Arranque local
+
+Requiere Docker y Flutter.
+
+```sh
+./dev.sh        # base de datos, API y app web en http://localhost:5174
+./dev.sh api    # solo base de datos y API (documentación en http://localhost:8001/api/soporte/docs/)
+docker compose stop    # detener; nunca `down -v`, que borra la base de datos
+```
+
+La primera vez crea `.env` con claves propias.
+
+## Pruebas
+
+```sh
+docker compose exec soporte-api python manage.py test
+docker compose exec soporte-api python manage.py makemigrations --check --dry-run
+cd frontend && flutter analyze && flutter test
+```
+
 ## Ramas y commits
 
 - `dev` es la rama más adelantada: ahí se integra todo. La rama de producción está por definir.
